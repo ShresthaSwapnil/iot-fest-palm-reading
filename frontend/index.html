@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Palm Reader - Mystical Insights</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css?v=2" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  </head>
+  <body>
+    <!-- LANDING VIEW -->
+    <main id="view-landing" class="view active">
+      <div class="glass-panel text-center hero-content">
+        <h1 class="mystic-title">
+          Aura Palmistry
+        </h1>
+        <p class="subtitle">
+          Discover the secrets written in your hands using advanced AI and
+          minimalist traditions.
+        </p>
+        <button id="btn-start" class="btn-primary">
+          Begin Reading
+        </button>
+      </div>
+    </main>
+
+    <!-- CAPTURE VIEW -->
+    <main id="view-capture" class="view">
+      <div class="glass-panel capture-container">
+        <h2 class="mystic-title-sm">Align Your Palm</h2>
+        <div class="camera-wrapper">
+          <video id="webcam" autoplay playsinline></video>
+          <div class="hand-guide"></div>
+          <canvas id="capture-canvas" style="display: none"></canvas>
+        </div>
+        <div class="controls mt-4">
+          <button id="btn-capture" class="btn-primary">
+            Scan Palm
+          </button>
+          <div class="upload-fallback mt-2">
+            <label for="file-upload" class="link-btn">Or upload an image</label>
+            <input
+              id="file-upload"
+              type="file"
+              accept="image/*"
+              style="display: none"
+            />
+          </div>
+        </div>
+        <p id="capture-status" class="status-text mt-2"></p>
+      </div>
+    </main>
+
+    <!-- SCANNING VIEW -->
+    <main id="view-scanning" class="view">
+      <div class="scan-container text-center">
+        <div class="scan-animation">
+          <div class="scan-line"></div>
+        </div>
+        <h2 class="mystic-title-sm mt-4">Analyzing Life Patterns...</h2>
+        <p id="scan-progress-text">Consulting the oracle (Gemma 3 4B)...</p>
+      </div>
+    </main>
+
+    <!-- RESULTS VIEW -->
+    <main id="view-results" class="view">
+      <div class="dashboard">
+        <header class="dashboard-header flex-between">
+          <h2 class="mystic-title-sm">Your Reading</h2>
+          <div>
+            <button id="btn-export-pdf" class="btn-primary">Export PDF</button>
+            <button id="btn-restart" class="btn-secondary" style="margin-left: 10px;">New Scan</button>
+          </div>
+        </header>
+
+        <div class="grid-layout">
+          <!-- Left Column -->
+          <div class="col glass-panel">
+            <div class="image-result">
+              <img id="result-image" src="" alt="Analyzed Palm" />
+              <div class="scan-overlay"></div>
+            </div>
+
+            <div class="metrics-grid mt-4">
+              <div class="metric-card">
+                <span class="label">Hand Element</span>
+                <span id="res-element" class="value capitalize text-primary"
+                  >-</span
+                >
+              </div>
+              <div class="metric-card">
+                <span class="label">Symmetry</span>
+                <span id="res-symmetry" class="value">-</span>
+              </div>
+              <div class="metric-card">
+                <span class="label">Heart Line</span>
+                <span id="res-heart" class="value capitalize">-</span>
+              </div>
+              <div class="metric-card">
+                <span class="label">Life Line</span>
+                <span id="res-life" class="value capitalize">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col narrative-column">
+            <div class="glass-panel reading-card summary-card">
+              <h3 class="card-title">The Oracle Speaks</h3>
+              <p id="res-analysis" class="reading-text italic">-</p>
+            </div>
+
+            <div class="glass-panel reading-card mt-3">
+              <h3 class="card-title">Personality Profile</h3>
+              <p id="res-personality" class="reading-text">-</p>
+            </div>
+
+            <div class="grid-2 mt-3">
+              <div class="glass-panel reading-card">
+                <h3 class="card-title">Emotional Landscape</h3>
+                <p id="res-emotional" class="reading-text text-sm">-</p>
+              </div>
+              <div class="glass-panel reading-card">
+                <h3 class="card-title">Cognitive Style</h3>
+                <p id="res-thinking" class="reading-text text-sm">-</p>
+              </div>
+            </div>
+
+            <div class="glass-panel reading-card mt-3 highlight-card">
+              <h3 class="card-title">Key Strengths</h3>
+              <ul id="res-insights" class="insights-list">
+                <!-- Populated via JS -->
+              </ul>
+            </div>
+
+            <div class="quote-card mt-3 text-center">
+              <p id="res-motivational" class="quote font-cinzel text-primary">-</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="/app.js?v=2"></script>
+  </body>
+</html>
