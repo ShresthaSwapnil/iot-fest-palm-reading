@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } } 
             });
             video.srcObject = stream;
-            statusText.textContent = "Please align your palm with the guide.";
+            statusText.textContent = "Align your open palm within the golden guide…";
         } catch (err) {
             console.error("Camera error:", err);
             statusText.textContent = "Camera access denied. Please use the upload option.";
@@ -63,20 +63,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const element = document.querySelector('.dashboard');
             
             // Temporarily hide buttons during export
-            const headerBtns = document.querySelector('.dashboard-header div');
-            if (headerBtns) headerBtns.style.display = 'none';
+            const headerActions = document.querySelector('.header-actions');
+            if (headerActions) headerActions.style.display = 'none';
 
             const opt = {
                 margin:       10,
-                filename:     'palm-reading.pdf',
+                filename:     'fortune-reading-by-madame-seraphina.pdf',
                 image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true },
+                html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#0a0a14' },
                 jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
 
             html2pdf().set(opt).from(element).save().then(() => {
                 // Restore buttons
-                if (headerBtns) headerBtns.style.display = 'block';
+                if (headerActions) headerActions.style.display = 'flex';
             });
         });
     }
@@ -111,9 +111,46 @@ document.addEventListener('DOMContentLoaded', () => {
         reader.readAsDataURL(file);
     });
 
+    // Scanning messages cycle
+    let scanMsgInterval = null;
+    const scanMessages = [
+        "Reading the lines of destiny…",
+        "Consulting the celestial charts…",
+        "The spirits are whispering secrets…",
+        "Your future is crystallizing…",
+        "Decoding the mysteries of your palm…",
+        "The stars reveal hidden truths…",
+        "Channeling ancient wisdom…",
+        "Your fortune takes shape…"
+    ];
+
+    function startScanMessages() {
+        const progressText = document.getElementById('scan-progress-text');
+        let idx = 0;
+        progressText.style.opacity = 1;
+        progressText.textContent = scanMessages[0];
+        
+        scanMsgInterval = setInterval(() => {
+            idx = (idx + 1) % scanMessages.length;
+            progressText.style.opacity = 0;
+            setTimeout(() => {
+                progressText.textContent = scanMessages[idx];
+                progressText.style.opacity = 1;
+            }, 400);
+        }, 3000);
+    }
+
+    function stopScanMessages() {
+        if (scanMsgInterval) {
+            clearInterval(scanMsgInterval);
+            scanMsgInterval = null;
+        }
+    }
+
     // API Interaction
     async function processImage(base64Image) {
         showView('scanning');
+        startScanMessages();
         
         try {
             const response = await fetch('/api/analyze', {
@@ -124,48 +161,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!response.ok) {
                 const error = await response.json();
-                throw new Error(error.detail || 'Analysis failed');
+                throw new Error(error.detail || 'The spirits could not read your palm. Try again.');
             }
 
             const data = await response.json();
+            stopScanMessages();
             displayResults(data);
             showView('results');
             
         } catch (err) {
-            alert("Error: " + err.message);
+            stopScanMessages();
+            alert("🔮 " + err.message);
             showView('capture');
             startCamera();
         }
     }
 
-    // Render Results
+    // Render Fortune Results
     function displayResults(data) {
-        // Image
+        const reading = data.reading;
+        const metrics = data.metrics;
+
+        // Palm image
         document.getElementById('result-image').src = data.annotated_image;
         
         // Metrics
-        document.getElementById('res-element').textContent = data.metrics.hand_type || 'Unknown';
-        document.getElementById('res-symmetry').textContent = `${data.metrics.symmetry_score || 0}%`;
-        document.getElementById('res-heart').textContent = data.metrics.heart_line || '-';
-        document.getElementById('res-life').textContent = data.metrics.life_line || '-';
+        document.getElementById('res-element').textContent = metrics.hand_type || 'Unknown';
+        document.getElementById('res-symmetry').textContent = `${metrics.symmetry_score || 0}%`;
+        document.getElementById('res-heart').textContent = metrics.heart_line || '-';
+        document.getElementById('res-life').textContent = metrics.life_line || '-';
         
-        // Narrative
-        document.getElementById('res-analysis').textContent = `"${data.reading.analysis}"`;
-        document.getElementById('res-personality').textContent = data.reading.personality;
-        document.getElementById('res-emotional').textContent = data.reading.emotional;
-        document.getElementById('res-thinking').textContent = data.reading.thinking;
-        document.getElementById('res-motivational').textContent = `"${data.reading.motivational}"`;
+        // Prophecy
+        document.getElementById('res-prophecy').textContent = reading.prophecy || '—';
         
-        // Insights
-        const insightsList = document.getElementById('res-insights');
-        insightsList.innerHTML = '';
-        (data.reading.insights || []).forEach(insight => {
-            const li = document.createElement('li');
-            li.textContent = insight;
-            insightsList.appendChild(li);
-        });
+        // Fortune Cards
+        document.getElementById('res-love').textContent = reading.love_fortune || '—';
+        document.getElementById('res-career').textContent = reading.career_fortune || '—';
+        document.getElementById('res-health').textContent = reading.health_fortune || '—';
+        document.getElementById('res-destiny').textContent = reading.destiny_fortune || '—';
+        
+        // Warning
+        document.getElementById('res-warning').textContent = reading.warning || '—';
+        
+        // Lucky Stats
+        const luckyNums = reading.lucky_numbers || [];
+        document.getElementById('res-lucky-numbers').textContent = luckyNums.join('  •  ');
+        document.getElementById('res-lucky-color').textContent = reading.lucky_color || '—';
+        document.getElementById('res-power-element').textContent = reading.power_element || '—';
+        
+        // Fortune Rating — render as stars
+        const rating = reading.fortune_rating || 0;
+        const fullStars = Math.floor(rating);
+        const halfStar = rating % 1 >= 0.5 ? 1 : 0;
+        let starsStr = '★'.repeat(fullStars) + (halfStar ? '½' : '') + '☆'.repeat(10 - fullStars - halfStar);
+        document.getElementById('res-fortune-rating').textContent = `${rating}/10`;
+        document.getElementById('res-fortune-rating').title = starsStr;
     }
-
-    // Simple Particle System for background (optional enhancement)
-    // Could integrate particles.js here if desired
 });

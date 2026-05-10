@@ -3,35 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Palm Reader - Mystical Insights</title>
+    <title>Madame Seraphina — AI Fortune Teller & Palm Reader</title>
+    <meta name="description" content="Let Madame Seraphina read your palm and reveal your destiny. AI-powered fortune telling with love, career, health, and destiny predictions." />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/style.css?v=2" />
+    <link rel="stylesheet" href="/style.css?v=3" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   </head>
   <body>
+    <!-- Floating orbs background -->
+    <div class="orbs-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
     <!-- LANDING VIEW -->
     <main id="view-landing" class="view active">
       <div class="glass-panel text-center hero-content">
+        <div class="crystal-ball-icon">🔮</div>
         <h1 class="mystic-title">
-          Aura Palmistry
+          Madame Seraphina
         </h1>
+        <p class="tagline">AI Fortune Teller & Palm Reader</p>
         <p class="subtitle">
-          Discover the secrets written in your hands using advanced AI and
-          minimalist traditions.
+          Show me your palm, and I shall reveal what the fates have written — 
+          your love, your fortune, your destiny.
         </p>
         <button id="btn-start" class="btn-primary">
-          Begin Reading
+          <span class="btn-icon">✦</span> Reveal My Fortune <span class="btn-icon">✦</span>
         </button>
+        <p class="disclaimer">For entertainment purposes • Powered by AI</p>
       </div>
     </main>
 
     <!-- CAPTURE VIEW -->
     <main id="view-capture" class="view">
       <div class="glass-panel capture-container">
-        <h2 class="mystic-title-sm">Align Your Palm</h2>
+        <h2 class="mystic-title-sm">Present Your Palm</h2>
+        <p class="capture-instruction">Hold your open palm steady before the crystal lens…</p>
         <div class="camera-wrapper">
           <video id="webcam" autoplay playsinline></video>
           <div class="hand-guide"></div>
@@ -39,10 +51,10 @@
         </div>
         <div class="controls mt-4">
           <button id="btn-capture" class="btn-primary">
-            Scan Palm
+            <span class="btn-icon">🔮</span> Read My Palm
           </button>
           <div class="upload-fallback mt-2">
-            <label for="file-upload" class="link-btn">Or upload an image</label>
+            <label for="file-upload" class="link-btn">Or upload a palm image</label>
             <input
               id="file-upload"
               type="file"
@@ -58,39 +70,130 @@
     <!-- SCANNING VIEW -->
     <main id="view-scanning" class="view">
       <div class="scan-container text-center">
-        <div class="scan-animation">
-          <div class="scan-line"></div>
+        <div class="fortune-loader">
+          <div class="crystal-ball-spinner">🔮</div>
+          <div class="fortune-rings">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+          </div>
         </div>
-        <h2 class="mystic-title-sm mt-4">Analyzing Life Patterns...</h2>
-        <p id="scan-progress-text">Consulting the oracle (Gemma 3 4B)...</p>
+        <h2 class="mystic-title-sm mt-4">The Spirits Are Speaking…</h2>
+        <p id="scan-progress-text" class="scan-flavor-text">Channeling the cosmic energies…</p>
+        <div class="scan-messages" aria-live="polite">
+          <p class="scan-msg" data-delay="0">Reading the lines of destiny…</p>
+          <p class="scan-msg" data-delay="3">Consulting the stars about your fortune…</p>
+          <p class="scan-msg" data-delay="6">The spirits reveal hidden truths…</p>
+          <p class="scan-msg" data-delay="9">Your future is crystallizing…</p>
+        </div>
       </div>
     </main>
 
     <!-- RESULTS VIEW -->
     <main id="view-results" class="view">
       <div class="dashboard">
-        <header class="dashboard-header flex-between">
-          <h2 class="mystic-title-sm">Your Reading</h2>
-          <div>
-            <button id="btn-export-pdf" class="btn-primary">Export PDF</button>
-            <button id="btn-restart" class="btn-secondary" style="margin-left: 10px;">New Scan</button>
+        <header class="dashboard-header">
+          <div class="header-left">
+            <span class="header-icon">🔮</span>
+            <h2 class="mystic-title-sm">Your Fortune Has Been Revealed</h2>
+          </div>
+          <div class="header-actions">
+            <button id="btn-export-pdf" class="btn-secondary">Export PDF</button>
+            <button id="btn-restart" class="btn-primary btn-sm">✦ New Reading</button>
           </div>
         </header>
 
-        <div class="grid-layout">
-          <!-- Left Column -->
-          <div class="col glass-panel">
+        <!-- Prophecy Banner -->
+        <div class="prophecy-banner glass-panel">
+          <div class="prophecy-glow"></div>
+          <h3 class="prophecy-label">✦ The Prophecy ✦</h3>
+          <p id="res-prophecy" class="prophecy-text">—</p>
+        </div>
+
+        <!-- Fortune Rating & Lucky Stats -->
+        <div class="fortune-stats-row">
+          <div class="stat-card glass-panel">
+            <span class="stat-icon">⭐</span>
+            <span class="stat-label">Fortune Rating</span>
+            <span id="res-fortune-rating" class="stat-value fortune-rating">—</span>
+          </div>
+          <div class="stat-card glass-panel">
+            <span class="stat-icon">🎨</span>
+            <span class="stat-label">Lucky Color</span>
+            <span id="res-lucky-color" class="stat-value lucky-color">—</span>
+          </div>
+          <div class="stat-card glass-panel">
+            <span class="stat-icon">🔢</span>
+            <span class="stat-label">Lucky Numbers</span>
+            <span id="res-lucky-numbers" class="stat-value">—</span>
+          </div>
+          <div class="stat-card glass-panel">
+            <span class="stat-icon">🌊</span>
+            <span class="stat-label">Power Element</span>
+            <span id="res-power-element" class="stat-value element-value">—</span>
+          </div>
+        </div>
+
+        <!-- Main Fortune Grid -->
+        <div class="fortune-grid">
+          <!-- Love Fortune -->
+          <div class="fortune-card glass-panel fortune-love">
+            <div class="fortune-card-header">
+              <span class="fortune-icon">❤️</span>
+              <h3 class="fortune-title">Love & Romance</h3>
+            </div>
+            <p id="res-love" class="fortune-text">—</p>
+          </div>
+
+          <!-- Career Fortune -->
+          <div class="fortune-card glass-panel fortune-career">
+            <div class="fortune-card-header">
+              <span class="fortune-icon">💰</span>
+              <h3 class="fortune-title">Career & Wealth</h3>
+            </div>
+            <p id="res-career" class="fortune-text">—</p>
+          </div>
+
+          <!-- Health Fortune -->
+          <div class="fortune-card glass-panel fortune-health">
+            <div class="fortune-card-header">
+              <span class="fortune-icon">🌿</span>
+              <h3 class="fortune-title">Health & Vitality</h3>
+            </div>
+            <p id="res-health" class="fortune-text">—</p>
+          </div>
+
+          <!-- Destiny Fortune -->
+          <div class="fortune-card glass-panel fortune-destiny">
+            <div class="fortune-card-header">
+              <span class="fortune-icon">🌟</span>
+              <h3 class="fortune-title">Destiny & Life Path</h3>
+            </div>
+            <p id="res-destiny" class="fortune-text">—</p>
+          </div>
+        </div>
+
+        <!-- Mystic Warning -->
+        <div class="warning-card glass-panel">
+          <div class="warning-icon-wrap">⚠️</div>
+          <h3 class="warning-title">A Warning From The Spirits</h3>
+          <p id="res-warning" class="warning-text">—</p>
+        </div>
+
+        <!-- Palm Analysis Image (collapsed by default) -->
+        <details class="palm-details glass-panel">
+          <summary class="palm-summary">
+            <span>👁️ View Palm Analysis</span>
+            <span class="chevron">▾</span>
+          </summary>
+          <div class="palm-details-content">
             <div class="image-result">
               <img id="result-image" src="" alt="Analyzed Palm" />
-              <div class="scan-overlay"></div>
             </div>
-
             <div class="metrics-grid mt-4">
               <div class="metric-card">
                 <span class="label">Hand Element</span>
-                <span id="res-element" class="value capitalize text-primary"
-                  >-</span
-                >
+                <span id="res-element" class="value capitalize text-primary">-</span>
               </div>
               <div class="metric-card">
                 <span class="label">Symmetry</span>
@@ -106,45 +209,11 @@
               </div>
             </div>
           </div>
+        </details>
 
-          <!-- Right Column -->
-          <div class="col narrative-column">
-            <div class="glass-panel reading-card summary-card">
-              <h3 class="card-title">The Oracle Speaks</h3>
-              <p id="res-analysis" class="reading-text italic">-</p>
-            </div>
-
-            <div class="glass-panel reading-card mt-3">
-              <h3 class="card-title">Personality Profile</h3>
-              <p id="res-personality" class="reading-text">-</p>
-            </div>
-
-            <div class="grid-2 mt-3">
-              <div class="glass-panel reading-card">
-                <h3 class="card-title">Emotional Landscape</h3>
-                <p id="res-emotional" class="reading-text text-sm">-</p>
-              </div>
-              <div class="glass-panel reading-card">
-                <h3 class="card-title">Cognitive Style</h3>
-                <p id="res-thinking" class="reading-text text-sm">-</p>
-              </div>
-            </div>
-
-            <div class="glass-panel reading-card mt-3 highlight-card">
-              <h3 class="card-title">Key Strengths</h3>
-              <ul id="res-insights" class="insights-list">
-                <!-- Populated via JS -->
-              </ul>
-            </div>
-
-            <div class="quote-card mt-3 text-center">
-              <p id="res-motivational" class="quote font-cinzel text-primary">-</p>
-            </div>
-          </div>
-        </div>
       </div>
     </main>
 
-    <script src="/app.js?v=2"></script>
+    <script src="/app.js?v=3"></script>
   </body>
 </html>

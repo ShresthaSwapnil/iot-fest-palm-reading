@@ -1,15 +1,16 @@
-# AI Palm Reader
+# Madame Seraphina — AI Fortune Teller & Palm Reader
 
-A production-quality AI-powered palm reading web application built with FastAPI, OpenCV, MediaPipe Hands, and Gemma 3 4B (via Ollama).
+A mystical, premium AI-powered fortune telling application built with FastAPI, OpenCV, MediaPipe Hands, and Gemma 3 4B (via Ollama). Madame Seraphina reads the lines of your palm to reveal your future in love, career, health, and destiny.
 
 ## Features
 
-- **Webcam Integration:** Capture palm images directly from the browser.
-- **Hand Detection:** Uses MediaPipe Hands to detect 21 landmarks and bound the palm region.
-- **Palm Analysis:** Uses OpenCV to extract heuristic palm metrics (symmetry, finger spacing, thumb openness) and analyze palm lines (heart, life, head, fate).
-- **Hand Classification:** Classifies the palm into Fire, Water, Earth, or Air elements based on palm geometry.
-- **AI Narrative:** Passes the extracted metrics to a local Gemma 3 4B model (via Ollama) to generate a personalized, mystical palm reading.
-- **Mystical UI:** A premium, glassmorphic design system using emerald and gold accents.
+- **Madame Seraphina Oracle:** A dramatic AI fortune teller that provides specific future predictions with timeframes.
+- **Specific Fortunes:** Tailored readings for Love & Romance, Career & Wealth, Health & Vitality, and Destiny & Life Path.
+- **Mystic Insights:** Includes lucky numbers, lucky colors, power elements, and mysterious warnings from the spirits.
+- **Webcam Integration:** Capture palm images directly from the browser with a golden guide.
+- **Advanced Analysis:** Uses MediaPipe Hands to detect landmarks and OpenCV to analyze palm lines and geometry.
+- **Premium Mystical UI:** A high-end, dark-themed experience with floating orbs, crystal ball animations, and gold/purple accents.
+- **Exportable Reading:** Save your destiny as a PDF.
 
 ## Prerequisites
 
@@ -34,6 +35,7 @@ ollama pull gemma3:4b
 ## Installation
 
 1. Go to the backend folder, create a virtual environment, and install dependencies:
+
 ```bash
 cd palm-reader-ai/backend
 python3 -m venv venv
@@ -42,6 +44,7 @@ pip install -r requirements.txt
 ```
 
 2. Run the application:
+
 ```bash
 uvicorn main:app --reload
 ```
